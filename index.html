@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FlightTracker Pro</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+</head>
+
+<body class="bg-gray-50">
+
+<!-- HEADER -->
+
+<header class="bg-white shadow-sm border-b">
+
+<div class="max-w-7xl mx-auto px-6">
+
+<div class="flex justify-between items-center h-16">
+
+<div class="flex items-center">
+
+<i data-lucide="plane" class="h-8 w-8 text-blue-600 mr-2"></i>
+
+<span class="text-xl font-bold">FlightTracker Pro</span>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="bg-gradient-to-r from-blue-900 to-indigo-900 text-white py-16">
+
+<div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-10 items-center px-6">
+
+<div>
+
+<h1 class="text-4xl font-bold mb-4">
+Track Flights in Real-Time
+</h1>
+
+<p class="text-blue-200 text-lg">
+Monitor flight status, delays, boarding updates and arrival times with instant notifications.
+</p>
+
+</div>
+
+
+<!-- AUTH SECTION -->
+
+<div id="auth" class="bg-white text-black p-8 rounded-xl shadow-lg">
+
+<h2 class="text-2xl font-bold mb-4">Register</h2>
+
+<input id="regUser" placeholder="username"
+class="w-full border p-2 rounded mb-3">
+
+<input id="regPass" placeholder="password"
+class="w-full border p-2 rounded mb-3">
+
+<button onclick="register()"
+class="bg-green-600 text-white px-4 py-2 rounded w-full mb-6 hover:bg-green-700">
+
+Register
+
+</button>
+
+
+<h2 class="text-2xl font-bold mb-4">Login</h2>
+
+<input id="loginUser" placeholder="username"
+class="w-full border p-2 rounded mb-3">
+
+<input id="loginPass" placeholder="password"
+class="w-full border p-2 rounded mb-3">
+
+<button onclick="login()"
+class="bg-blue-600 text-white px-4 py-2 rounded w-full hover:bg-blue-700">
+
+Login
+
+</button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" style="display:none" class="py-16">
+
+<div class="max-w-6xl mx-auto px-6">
+
+<h2 class="text-3xl font-bold mb-6">
+Flight Tracking Dashboard
+</h2>
+
+
+<div class="flex gap-4 mb-6">
+
+<input id="flightInput"
+placeholder="Flight Number"
+class="border p-3 rounded w-full">
+
+<button onclick="track()"
+class="bg-blue-600 text-white px-6 rounded hover:bg-blue-700">
+
+Track Flight
+
+</button>
+
+</div>
+
+
+<div class="overflow-x-auto">
+
+<table class="w-full bg-white rounded shadow">
+
+<thead class="bg-gray-800 text-white">
+
+<tr>
+
+<th class="p-3">Flight</th>
+<th class="p-3">Route</th>
+<th class="p-3">Status</th>
+<th class="p-3">Departure</th>
+<th class="p-3">Arrival</th>
+<th class="p-3">Estimated</th>
+<th class="p-3">Delay</th>
+
+</tr>
+
+</thead>
+
+<tbody id="flightTable" class="text-center"></tbody>
+
+</table>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer class="bg-gray-900 text-white py-6 mt-20">
+
+<div class="max-w-6xl mx-auto px-6 text-center">
+
+<p class="text-gray-400">
+© 2026 FlightTracker Pro
+</p>
+
+</div>
+
+</footer>
+
+
+<script src="/socket.io/socket.io.js"></script>
+<script src="script.js"></script>
+
+<script>
+lucide.createIcons();
+</script>
+
+</body>
+</html>
